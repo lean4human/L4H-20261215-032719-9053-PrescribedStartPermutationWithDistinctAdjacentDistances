@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-032719-9053-PrescribedStartPermutationWithDistinctAdjacentDistances",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "044a473df7700ed096ed71def2510c65743619db1990373db9d5ba279c792fe9",
+      "source": {
+        "revision": "4e4cfc26fc45d31c224124d82dbfbd9731785301",
+        "path": "README.md",
+        "sha256": "b76177b43c8613f757fd861acbc7f64ee0dc5477eafe97b4aa67195502c211ad",
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Zhi-Wei Sun, Some new problems in additive combinatorics, Nanjing Univ. J. Math. Biquarterly 36 (2019), no. 2, 134–155. Cited version arXiv:1309.1679v9, 2 March 2020. Conjecture 3.1, page 8 of the cited arXiv version, posed 1 September 2013.",
+        "prior_credit": "Zhi-Wei Sun proved the case where the first element is the minimum or maximum in Theorem 1.1. Sun credits F. Monopoli with the arithmetic-progression case in Remark 3.1."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $a_1,\\ldots,a_n$ be $n>1$ distinct real numbers. There exists a permutation $(b_1,\\ldots,b_n)$ of these numbers with $b_1=a_1$ such that the $n-1$ distances $\\lvert b_1-b_2\\rvert,\\lvert b_2-b_3\\rvert,\\ldots,\\lvert b_{n-1}-b_n\\rvert$ are pairwise distinct.",
+          "title": "Sun’s Conjecture 3.1 on permutations with a prescribed start and distinct adjacent distances",
+          "value": "The proposition asks whether every starting vertex of a finite set of real numbers admits a Hamiltonian path whose successive edge lengths are all distinct. It places the known endpoint and arithmetic-progression results in a single universal statement."
+        },
+        "zh": {
+          "statement": "设 $a_1,\\ldots,a_n$ 是 $n>1$ 个两两不同的实数。存在这些数的一个排列 $(b_1,\\ldots,b_n)$，满足 $b_1=a_1$，并且 $n-1$ 个距离 $\\lvert b_1-b_2\\rvert,\\lvert b_2-b_3\\rvert,\\ldots,\\lvert b_{n-1}-b_n\\rvert$ 两两不同。",
+          "title": "孙智伟猜想 3.1（指定起点的相邻距离互异排列）",
+          "value": "该命题询问有限实数集中的任一元素能否作为一条哈密顿路径的起点，使路径各边长度两两不同。它把已知的极值起点情形与等差数列情形放在同一个全称命题中。"
+        }
+      }
+    }
+  }
 }
