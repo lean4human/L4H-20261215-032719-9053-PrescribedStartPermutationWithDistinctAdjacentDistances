@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "m=0 给出允许的最小规模 n=2。m=1 给出 n=3，此后每增 1 都取得下一个允许规模。n=0 和 n=1 均无对应 m。",
+      "clause": "length",
+      "conclusion": "目标要求在每个 n≥2 的所有合规输入上给出一个固定首项、相邻绝对差互异的排列。用 m 表示长度保留所有允许规模。",
+      "definitions": "以 n=m+2 表示长度，Fin n 的元素是数值为 0 至 n−1 的自然数下标，因此正好有 n 个输入位置。",
+      "dependencies": "自然数的加法和整数下界 n≥2 给出 m=n−2，Fin n 提供恰好 n 个下标。长度重参数化不使用任何部分结果。",
+      "hypotheses": "README 第 5、13 行要求整数 n>1，这等价于 n≥2。原文在每个这样的 n 下还要求输入的各实数两两不同。",
+      "nonvacuity": "对每个 m，可令 a(i) 为 i 的实数值，给出合规实数列。m=0 时恒等排列固定首项，唯一距离自动满足互异条件。",
+      "quantifiers": "最外层对所有 m∈ℕ 取值，再对该长度的输入 a 取值。每个 m 都恰好对应原文所量化的一个整数 n≥2，反向取 m=n−2。",
+      "scope_and_credit": "README 第 5 行的 n>1 与 Target 第 4 行的 m+2 对应。该下界及其无上界的全称范围来自 Sun 的 Conjecture 3.1。https://arxiv.org/pdf/1309.1679v9#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 的输入 (0,0) 因重复被排除，(0,1) 合规。n=3 时 (1,0,3) 也合规，尽管首项既非最小也非最大，且元素集合的间距分别是 1 和 2。",
+      "clause": "distinct-real-input",
+      "conclusion": "每个纸面合规输入产生一个 Lean 单射，每个 Lean 单射也给出一个纸面合规输入。同一回读规则保留首项，保证输出要求施加在同一输入列上。",
+      "definitions": "将第 j 项 aⱼ 编码为 a(j−1)。Function.Injective a 表示对任意下标 i、j，a(i)=a(j) 蕴涵 i=j，等价于不同位置始终有不同实数值。",
+      "dependencies": "用 Fin、实数类型、相等及 Function.Injective 编码输入。这里的 a 的单射性用于确定每个排列值所对应的唯一原下标。",
+      "hypotheses": "输入是长度 n=m+2≥2 的实数列。唯一的元素限制为两两不同，定义域为所有此类实数列，涵盖任意符号、顺序和间距。",
+      "nonvacuity": "在任意 n≥2 上，按下标依次取 0,1,…,n−1 作为实数得到单射。n=3 的 (0,−2,1) 也给出一个合规且包含负实数的例子。",
+      "quantifiers": "对每个 m∈ℕ 和每个 a : Fin (m+2) → ℝ，在 a 为单射的前提下要求存在合格排列。单射量化该输入的任意两个位置。",
+      "scope_and_credit": "README 第 5、13 行的实数互异假设与 Target 第 4–5 行对应，归于 Sun 的 Conjecture 3.1。极值和等差数列的附加条件仅用于注记中分别归给 Sun 和 Monopoli 的特例。https://arxiv.org/pdf/1309.1679v9#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时两种下标排列均可作为候选，后续固定首项的条件选出恒等排列。任何 n 下，省略或重复某项的列都无法由这样的双射产生。",
+      "clause": "permutation",
+      "conclusion": "给定 σ 的单射性与满射性，读出的 b 恰使用每个输入值一次。反向，给定纸面排列，对每个输出位置查回唯一输入下标，所得映射因 b 无重复且穷尽 a 而为双射。这给出逐见证的对应。",
+      "definitions": "Equiv.Perm (Fin (m+2)) 是 Fin n 到自身的双射，将输出下标 j−1 映到原输入下标 σ(j−1)。据此定义 bⱼ=a(σ(j−1))。",
+      "dependencies": "使用 Fin 和 Equiv.Perm 的双射定义、输入单射以及函数复合。该转换只依赖排列和取值的定义。",
+      "hypotheses": "取 n=m+2。输入单射使每个输入值有唯一原下标。纸面排列须恰使用输入每个值一次。",
+      "nonvacuity": "每个 Fin n 至少有恒等双射可供检验。n=2 时恒等双射的输出满足纸面其余条件。",
+      "quantifiers": "固定 m 和合规输入 a 之后，存在一个 σ，且起点等式和随后对所有相邻位置的检验共用这个 σ。",
+      "scope_and_credit": "README 第 5 行的排列存在量词与 Target 第 6 行对应。对整列取一个排列的要求归于 Sun。https://arxiv.org/pdf/1309.1679v9#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时 σ 固定 0 也使另一个位置固定，这是双射和规模共同决定的结果。n=3 时 0 可对应集合中的内点，例如输入 (0,−2,1)。",
+      "clause": "prescribed-start",
+      "conclusion": "σ(0)=0 直接推出 b₁=a₁。若纸面排列满足 b₁=a₁，则 a(σ(0))=a(0)，由 a 单射得 σ(0)=0。因此固定输入下标与固定实际实数值等价，末项可随见证而定。",
+      "definitions": "零基位置 0 对应第一项。对 bⱼ=a(σ(j−1))，首项等式写成 a(σ(0))=a(0)。",
+      "dependencies": "使用 Fin n 的零基下标、输入函数的单射性以及 σ 作为函数的求值。极值起点时可以把其余输入重新编号为严格单调次序，再应用 Sun 定理 1.1。",
+      "hypotheses": "n≥2 使位置 0 存在，a 为单射。原文只指定首项 a₁，且可将任意想选的起点列为 a₁。",
+      "nonvacuity": "输入 (0,−2,1) 与恒等 σ 给出首项 0，且相邻距离为 2 和 3，显示内点起点确实属于完整目标。",
+      "quantifiers": "每个长度与合规输入的共同排列见证 σ 同时满足首项等式及距离条件。输入在存在量词之前给定，故第一项由输入预先确定。",
+      "scope_and_credit": "README 第 5、13 行的指定首项与 Target 第 7 行对应。一般指定起点归于 Sun 的 Conjecture 3.1。Remark 3.1 归功于 Sun 的极值起点特例与 Monopoli 的等差数列特例，前者限制起点，后者限制集合。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时定义域为 Fin 1，i=0 给出 |b₁−b₂|。n=3 时仅有 |b₁−b₂| 和 |b₂−b₃| 两项。若先减后得到负数，取绝对值使距离仍为正。",
+      "clause": "linear-adjacent-distances",
+      "conclusion": "从 i=0 到 i=n−2 的函数值逐项等于纸面第 1 到第 n−1 个相邻绝对差。最后一项的下标在 Lean 中为 n−2 和 n−1，因此闭合末首边不在该函数的定义域内。",
+      "definitions": "设 n=m+2。对 0≤i≤n−2，Fin.castSucc i 在 Fin n 中的数值为 i，Fin.succ i 的数值为 i+1。以 bⱼ=a(σ(j−1)) 回读后，该函数值恰为 |bᵢ₊₁−bᵢ₊₂|。",
+      "dependencies": "使用 Fin.castSucc、Fin.succ、排列和输入的函数求值、实数减法与绝对值。相邻关系由下标后继产生。",
+      "hypotheses": "n≥2，因此有 n−1 个线性起边位置。排列在两端索引处求值后所得均为实数，故减法与绝对值按通常实数距离计算。",
+      "nonvacuity": "每个 n≥2 都有 i=0。在输出 (0,−2,1) 上，两项依次为 |0−(−2)|=2 与 |−2−1|=3，实际用到后继与绝对值。",
+      "quantifiers": "固定同一个合规输入和排列后，距离函数以全部 i∈Fin (m+1) 为定义域。其单射性比较该定义域内的任意两个位置。",
+      "scope_and_credit": "README 第 5 行列出的 n−1 个绝对差与 Target 第 8–9 行对应。按线性位置列出绝对差的要求出自 Sun 的 Conjecture 3.1。https://arxiv.org/pdf/1309.1679v9#page=8",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=2 时 d 在单点定义域上自动单射。n=3 时对两个距离作一次实质比较。从输入 (0,1,2) 取恒等排列会得到 1、1，故该见证失败。",
+      "clause": "pairwise-distinct-distances",
+      "conclusion": "d 的单射性恰好等价于纸面列举的 n−1 个实数距离两两不同。互异是所求排列的输出条件，距离的大小顺序由见证决定。",
+      "definitions": "令 d(i)=|a(σ(Fin.castSucc i))−a(σ(Fin.succ i))|。Function.Injective d 表示对任意 i、j∈Fin (n−1)，d(i)=d(j) 蕴涵 i=j，等价于 i≠j 时 d(i)≠d(j)。",
+      "dependencies": "使用 Function.Injective、Fin (n−1) 和相邻绝对差的实数值。对 n−1 个距离的互异判断不依赖任何已知特例的证明。",
+      "hypotheses": "同一见证 σ 用于所有位置，且其首项等式与距离函数的单射性用合取连接。因为输入单射且排列是双射，线性相邻端点各为不同实数。",
+      "nonvacuity": "n=3 时同一输入 (0,1,2) 可取输出 (0,2,1)，首项仍为 0，距离 2、1 通过检验。两个候选的结果相异，说明互异条件确实施加了限制。",
+      "quantifiers": "对每个 n≥2 和每个合规输入，先存在一个固定首项的排列见证，再对这同一见证的任意两个线性边下标 i、j 比较距离。",
+      "scope_and_credit": "README 第 5 行的 are pairwise distinct 与 Target 第 8–9 行的输出单射对应。一般互异猜想归于 Sun。Remark 3.1 所列两项结果分别在极值起点和等差数列集合的条件下保证同一互异结论。https://arxiv.org/pdf/1309.1679v9#page=8",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "01893f9ba519b0df172d71049f73e1b46872e8f10771756f8e3aef4a7b0791b1",
+  "repository": "lean4human/L4H-20261215-032719-9053-PrescribedStartPermutationWithDistinctAdjacentDistances",
+  "reviewer_operation": "site-review-rcJ9pByIH4q2Gu6Z8GMPxciAVwPHnF4XVyEPYCn9vA0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "直接读取固定 paper.pdf 的第 1、4、8、12、18 页。第 1 页核准作者、题名、刊名、卷期、刊载页段和 arXiv 版本日期，第 8 页核准第 3 节 Conjecture 3.1 的完整陈述和提出日期。固定 PDF 的 SHA-256 重算为 585d2be6067c015021ceb741710b1cbb1ad46d1c71eeef33455c96e81aaba417，与 identity.json 一致。第 8 页单条猜想的长度、实数互异输入、排列、首项、线性相邻绝对差及输出互异这六个组成部分都在冻结目标中有对应。该页随后的 Remark 3.1 说明两类已知特例，其后的 Conjecture 3.2 使用有限加法阿贝尔群及另有假设。固定论文目录的已证明档案对应第 12 页的 Conjecture 3.9，后者使用整数标签区间、指定两端和包括闭合边的相邻和互素条件。登记状态和文献归功均按猜想 3.1 核定。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=8 https://arxiv.org/pdf/1309.1679v9#page=12\n\n查重索引将 sun-3.1-publication-request.json 指向 sun-3.1/publication-request.json，后者的 SHA-256 为 6c8c6a1099fe86a2f619bc533126f8db33cb980193334f34515a5eed3f8aeca6，与实现交接所载摘要相符。请求体与交接所载请求体相同。实际保存的 admin-current.json 与 registered-context.json 的 body 相同，永久题号为 L4H-20261215-032719-9053-PrescribedStartPermutationWithDistinctAdjacentDistances，内部记录为 6b20b397de896e54160f9053，登记及发布修订均为 1。coordinates.json 与 review-context.json 相同，review-entry.original.json 的对应字段一致，来源审核状态为 awaiting_review。冻结 README 第 1、5、9、13 行逐字对应实际登记的英文题名、陈述、出处和假设。中文数学题面见实际保存的 translations.zh，README 的简体中文段为工作区模板说明。中英题面中的六组数学片段逐一相同，包含 n>1、输入列、输出列、b₁=a₁、n−1 及从 |b₁−b₂| 到 |bₙ₋₁−bₙ| 的整列距离。中英假设同样给出 n 的整数性及下界、实数列的两两不同和指定首项。管理登记解码后的 leanStatement 与冻结 Target.lean 的 UTF-8 字节相同，含末尾换行。重算 SHA-256 与冻结坐标一致。\n\n双向对应如下。给定 Lean 中的 m 及单射 a，令 n=m+2，将纸面 aⱼ 取为 a(j−1)。若有纸面排列 (b₁,…,bₙ)，每个 bⱼ 都来自唯一的输入位置，因此各自查回输入下标得到 σ。纸面排列恰使用每项一次，使 σ 成为 Fin n 上的双射。b₁=a₁ 借输入单射推出 σ(0)=0。对 i=0,…,n−2，Fin.castSucc i 与 Fin.succ i 在 Fin n 的数值恰为 i 和 i+1，故 Lean 的距离就是纸面第 i+1 个绝对差，纸面距离的两两不同给出 Lean 距离函数的单射。反向，对任一合规纸面输入取 m=n−2，以同一零基规则形成单射 a。若取得 Lean 的 σ，则读 bⱼ=a(σ(j−1))，双射性给出整列排列，σ(0)=0 给出 b₁=a₁，距离函数的单射给出纸面这 n−1 项两两不同。双向转换保留同一输入下的同一个见证和全部相邻位置。n=2 时见证及边集均实际存在，互异条件在唯一边上成立。证明对应关系所用的是有限下标双射与实数绝对值的定义。\n\n实际保存的管理 content.references 及 preview.references 中，首条且仅首条带 role=original-conjecture，content 另保存 proposer Zhi-Wei Sun、year=2013、sourceYear=2020。第二条普通引文定位到定理 1.1 的陈述（第 1 页）、证明（第 4 页）及应用（第 8 页）。给定极值起点，将其余实数重排成以该极值开头的严格单调序列即可应用定理；论文证明在递增情形交替取剩余两端，使相邻绝对差严格递减，递减输入由全体取负保持绝对差而化归。第三条也是普通引文，定位到第 8 页 Remark 3.1 与第 18 页文献 [8]。作者、题名、刊卷和文章号均可在文献 [8] 核准，等差数列集合情形的范围由 Sun 的注记记载。该情形允许任意指定起点。若集合为 {u+jd | 0≤j<n} 且 d≠0，则各距离为 |d| 乘以下标绝对差，等价于连续整数标签的相同起点问题。等差假设是对集合的限制，与输入列原有的排列顺序无关。一般实数输入可能两个附加条件都不满足，例如 (1,0,3) 的指定起点为内点且其集合的两个相邻间隔分别为 1 和 2。开放问题登记的作者、priorCredit、conjecture 类别与上述固定来源一致。Monopoli 的归功审核依据为 Sun 的明确记载和书目，固定材料支持这两条普通引文的特例范围。https://arxiv.org/pdf/1309.1679v9#page=1 https://arxiv.org/pdf/1309.1679v9#page=4 https://arxiv.org/pdf/1309.1679v9#page=8 https://arxiv.org/pdf/1309.1679v9#page=18\n\n提供的 search-results.ndjson 中，sun-3.1-publication-request.json 对应回执为 HTTP 200、candidates=[]、nextBefore=null，具体响应的 problems 为空。查重结论限于该回执，后续文献状态限于固定材料所记载的特例。此为静态题面对照和数学等价性审核。",
+  "source_digest": "b76177b43c8613f757fd861acbc7f64ee0dc5477eafe97b4aa67195502c211ad",
+  "target_id": "proposition"
+}

@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$n>1$",
+      "id": "length",
+      "lean_fragment": "∀ (m : ℕ) (a : Fin (m + 2) → ℝ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a_1,\\ldots,a_n$ be $n>1$ distinct real numbers.",
+      "id": "distinct-real-input",
+      "lean_fragment": "(a : Fin (m + 2) → ℝ),\n    Function.Injective a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There exists a permutation $(b_1,\\ldots,b_n)$ of these numbers",
+      "id": "permutation",
+      "lean_fragment": "∃ σ : Equiv.Perm (Fin (m + 2)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $b_1=a_1$",
+      "id": "prescribed-start",
+      "lean_fragment": "σ 0 = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the $n-1$ distances $\\lvert b_1-b_2\\rvert,\\lvert b_2-b_3\\rvert,\\ldots,\\lvert b_{n-1}-b_n\\rvert$",
+      "id": "linear-adjacent-distances",
+      "lean_fragment": "fun i : Fin (m + 1) =>\n            |a (σ (Fin.castSucc i)) - a (σ (Fin.succ i))|",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are pairwise distinct.",
+      "id": "pairwise-distinct-distances",
+      "lean_fragment": "Function.Injective (fun i : Fin (m + 1) =>\n            |a (σ (Fin.castSucc i)) - a (σ (Fin.succ i))|)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e4cfc26fc45d31c224124d82dbfbd9731785301",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for a reordering of any finite list of two or more distinct real numbers. The original first entry must stay in first place, and the distances between consecutive entries from the start of the list to its end must all be different.",
+      "credit": "Zhi-Wei Sun posed Conjecture 3.1 on 1 September 2013. In Remark 3.1, he explains that his Theorem 1.1 covers a start at the smallest or largest number and credits F. Monopoli with the case where the numbers form an arithmetic progression.",
+      "motivation": "Choose a starting point from a finite set of at least two distinct real numbers. Sun asks whether a route starting there can visit each number exactly once and have a different length for every step.",
+      "statement": "Let $a_1,\\ldots,a_n$ be $n>1$ distinct real numbers. There exists a permutation $(b_1,\\ldots,b_n)$ of these numbers with $b_1=a_1$ such that the $n-1$ distances $\\lvert b_1-b_2\\rvert,\\lvert b_2-b_3\\rvert,\\ldots,\\lvert b_{n-1}-b_n\\rvert$ are pairwise distinct.",
+      "title": "Sun’s Conjecture 3.1 on permutations with a prescribed start and distinct adjacent distances"
+    },
+    "zh": {
+      "contribution": "形式化命题要求对任意有限实数列重新排序，输入至少有两项，且各项互不相同。重排后，原来的首项仍排在第一位，从首项依次走到末项的各步距离两两不同。",
+      "credit": "孙智伟于 2013 年 9 月 1 日提出猜想 3.1。他在注记 3.1 中说明，定理 1.1 涵盖从最小值或最大值出发的情形，并将元素集合构成等差数列的情形归功于 F. Monopoli。",
+      "motivation": "从至少含有两个实数的有限集合中任选一个起点。孙智伟问，能否从这个起点出发，恰好经过每个数一次，并让每一步的距离都与其他各步不同。",
+      "statement": "设 $a_1,\\ldots,a_n$ 是 $n>1$ 个两两不同的实数。存在这些数的一个排列 $(b_1,\\ldots,b_n)$，满足 $b_1=a_1$，并且 $n-1$ 个距离 $\\lvert b_1-b_2\\rvert,\\lvert b_2-b_3\\rvert,\\ldots,\\lvert b_{n-1}-b_n\\rvert$ 两两不同。",
+      "title": "孙智伟猜想 3.1（指定起点的相邻距离互异排列）"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-032719-9053-PrescribedStartPermutationWithDistinctAdjacentDistances",
+  "review_scope": {
+    "boundary_cases": "n=0、1 在原文定义域之外。n=2 仍有一个线性相邻距离，互异条件在单点下标集上自动成立。对更大 n，最后受检的一对是 bₙ₋₁、bₙ。",
+    "correspondence": {
+      "conclusion": "对每个允许的 n 和每个合规输入，都存在同一个排列同时固定首项并使其全部 n−1 个线性相邻距离两两不同。",
+      "correspondence": "README 第 5、13 行对应 Target 第 4–9 行。以 n=m+2 编码长度，用从 Fin (m+2) 到 ℝ 的单射编码输入，以 Equiv.Perm 选取下标排列，零基位置 σ 0 = 0 固定首项，再以单射表达全体线性相邻绝对差互异。中文题面取自同一冻结登记的 translations.zh。中英文逐项使用同一组长度、下标、首项等式和绝对差公式。",
+      "definitions": "排列将输入列的每项使用一次。指定首项的排列满足 b₁=a₁。第 j 个相邻距离是 |bⱼ−bⱼ₊₁|，其中 1≤j≤n−1。两两不同指任意两个不同的线性边下标给出不同的距离。",
+      "hypotheses": "n 是大于 1 的整数，a₁,…,aₙ 是两两不同的实数。输入可任意编号，a₁ 即输入给定的起点。原文允许起点是集合中的任意元素。",
+      "reviewer": "site-review-rcJ9pByIH4q2Gu6Z8GMPxciAVwPHnF4XVyEPYCn9vA0",
+      "scope": "审核坐标 L4H-20261215-032719-9053-PrescribedStartPermutationWithDistinctAdjacentDistances 对应查重标识 sun-3.1-publication-request.json。范围是 Sun 的整个 Conjecture 3.1。Remark 3.1 记录 Theorem 1.1 的极值起点情形和 Monopoli 的等差数列情形，分别带有各自的附加条件。https://arxiv.org/pdf/1309.1679v9#page=8",
+      "source_statement": "孙智伟《Some new problems in additive combinatorics》第 3 节，arXiv:1309.1679v9 的 PDF 页码和印刷页码均为 8，Conjecture 3.1 标注 2013-09-01。将 PDF 排版还原为 LaTeX 后，原句为“Let $a_1,a_2,\\ldots,a_n$ be $n>1$ distinct real numbers. Then there is a permutation $(b_1,\\ldots,b_n)$ of $a_1,\\ldots,a_n$ with $b_1=a_1$ such that the $n-1$ numbers $|b_1-b_2|,|b_2-b_3|,\\ldots,|b_{n-1}-b_n|$ are pairwise distinct.” https://arxiv.org/pdf/1309.1679v9#page=8"
+    },
+    "dependencies": "Target 仅导入 Mathlib。目标用到 ℕ、ℝ、Fin、Equiv.Perm、Function.Injective、Fin.castSucc、Fin.succ 和实数减法、绝对值。两条已知特例仅通过引文及 priorCredit 记载。",
+    "domains": "m 遍历 ℕ，故 n 遍历全部整数 n≥2。a 的下标集和排列的位置集各为 0,…,n−1，值域为 ℝ。距离函数的下标集为 0,…,n−2，值域为 ℝ。",
+    "nonvacuity": "每个 n≥2 都有合规实数输入，例如用位置的整数值作为实数。n=2 时任意合规输入的恒等排列已满足全部要求。n=3 时输入 (0,−2,1) 的恒等排列固定了内点 0，给出相邻距离 2 和 3。",
+    "preparer": "site-publication-4e4cfc26fc45d31c224124d82dbfbd9731785301",
+    "reviewer": "site-review-rcJ9pByIH4q2Gu6Z8GMPxciAVwPHnF4XVyEPYCn9vA0",
+    "source_sha256": "b76177b43c8613f757fd861acbc7f64ee0dc5477eafe97b4aa67195502c211ad",
+    "target_digest": "044a473df7700ed096ed71def2510c65743619db1990373db9d5ba279c792fe9"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Zhi-Wei Sun, Some new problems in additive combinatorics, Nanjing Univ. J. Math. Biquarterly 36 (2019), no. 2, 134–155. Cited version arXiv:1309.1679v9, 2 March 2020. Conjecture 3.1, page 8 of the cited arXiv version, posed 1 September 2013.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proved the case where the first element is the minimum or maximum in Theorem 1.1. Sun credits F. Monopoli with the arithmetic-progression case in Remark 3.1.",
+    "revision": "4e4cfc26fc45d31c224124d82dbfbd9731785301",
+    "sha256": "b76177b43c8613f757fd861acbc7f64ee0dc5477eafe97b4aa67195502c211ad"
+  },
+  "source_digest": "b76177b43c8613f757fd861acbc7f64ee0dc5477eafe97b4aa67195502c211ad",
+  "sources": {
+    "README.md": {
+      "sha256": "b76177b43c8613f757fd861acbc7f64ee0dc5477eafe97b4aa67195502c211ad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (a : Fin (m + 2) → ℝ),\n    Function.Injective a →\n      ∃ σ : Equiv.Perm (Fin (m + 2)),\n        σ 0 = 0 ∧\n          Function.Injective (fun i : Fin (m + 1) =>\n            |a (σ (Fin.castSucc i)) - a (σ (Fin.succ i))|)\n",
+    "state": "preparing",
+    "target_digest": "044a473df7700ed096ed71def2510c65743619db1990373db9d5ba279c792fe9"
+  },
+  "target_id": "proposition"
+}
